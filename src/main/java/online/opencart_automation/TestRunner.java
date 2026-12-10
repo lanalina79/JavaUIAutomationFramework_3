@@ -4,14 +4,13 @@ import online.opencart_automation.managers.DataGeneratorManager;
 import online.opencart_automation.managers.DriverManager;
 import online.opencart_automation.pageobjects.AccountCreatedPage;
 import online.opencart_automation.pageobjects.HomePage;
-import online.opencart_automation.pageobjects.SignUpLoginPage;
-import online.opencart_automation.pageobjects.SignUpPage;
+import online.opencart_automation.pageobjects.SignUpPopUp;
 import org.openqa.selenium.WebDriver;
 
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class TestRunner {
+/*public class TestRunner {
     public static void main(String[] args) throws InterruptedException {
         // DriverManager manager= DriverManager.getInstance();
         // WebDriver driver=manager.getDriver();
@@ -31,7 +30,7 @@ public class TestRunner {
         SignUpLoginPage signUpLoginPage = new SignUpLoginPage(driver);
         signUpLoginPage.CompleteInitialDataSignUp(DataGeneratorManager.getRandomUsername(), DataGeneratorManager.getRandomEmail());
 
-        SignUpPage signUpPage = new SignUpPage(driver);
+        SignUpPopUp signUpPage = new SignUpPopUp(driver);
         signUpPage.chooseGenderRadiobutton();
         signUpPage.completeFinalSignUpForm(DataGeneratorManager.getRandomPass(10,20), "Lanaaa", "Linaaa", "Lana@Co", "123457", "62086308208",
                 "London", "NY", "Norton str3");
@@ -91,5 +90,5 @@ public class TestRunner {
         System.out.println("The current URL is "+driver.getCurrentUrl());
         System.out.println("The title of the page is "+ driver.getTitle());*/
 
-}
+
 
