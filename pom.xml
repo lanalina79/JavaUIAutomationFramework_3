@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>online.opencart_automation</groupId>
-    <artifactId>JavaUIAutomationFramework_1</artifactId>
+    <artifactId>JavaUIAutomationFramework_3</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>

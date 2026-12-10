@@ -16,23 +16,19 @@ public abstract class Page {
     }
 
 
-    @FindBy(xpath = "//i[@class='fa fa-lock']")
-    protected WebElement lockButton;
-        //WebElement lockButton =driver.findElement(By.xpath("//i[@class='fa fa-lock']"));
-        //lockButton.click();
-    @FindBy(css = "header[id='header'] li:nth-child(1) a:nth-child(1)")
-    protected WebElement home;
+    @FindBy(id="signin2")
+    protected WebElement signUpButton;
+
+    @FindBy(id ="login2")
+    protected WebElement logInButton;
 
     @FindBy(css = "a[href='/logout']")
     protected WebElement logoutButton;
 
-    public void navigateToSignUpLoginPage () {
+    public void navigateToSignUpPopup () {
+        signUpButton.click();
+        System.out.println("Sign Up button was clicked, popup is displayed");
 
-        BrowserUtils.acceptConsent(driver);
-
-        lockButton.click();
-
-        System.out.println("The lock button was clicked");
     }
 
     public boolean isLogoutButtonDisplayed(){

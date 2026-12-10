@@ -1,16 +1,14 @@
+/*
 package online.opencart_automation;
 
-import com.google.common.annotations.VisibleForTesting;
 import online.opencart_automation.managers.DataGeneratorManager;
 import online.opencart_automation.managers.DriverManager;
 import online.opencart_automation.pageobjects.AccountCreatedPage;
 import online.opencart_automation.pageobjects.HomePage;
-import online.opencart_automation.pageobjects.SignUpLoginPage;
-import online.opencart_automation.pageobjects.SignUpPage;
+import online.opencart_automation.pageobjects.SignUpPopUp;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 
 public class TestRegistrationFlowWithJUnit {
 
@@ -18,9 +16,10 @@ public class TestRegistrationFlowWithJUnit {
     private static final String email = DataGeneratorManager.getRandomEmail();
     private static final String emptyEmail= "";
     HomePage homePage;
-    SignUpLoginPage signUpLoginPage;
 
-    @BeforeAll
+
+    */
+/*@BeforeAll
     public static void executeOnceBeforeAllTests(){
         System.out.println("The test suite has been started!");
     }
@@ -32,7 +31,7 @@ public class TestRegistrationFlowWithJUnit {
         driver.get("https://automationexercise.com/");
 
         homePage=new HomePage(driver);
-        homePage.navigateToSignUpLoginPage();
+
 
         //signUpLoginPage=new SignUpLoginPage(driver);
         //signUpLoginPage.CompleteInitialDataSignUp(DataGeneratorManager.getRandomUsername(),email);
@@ -46,7 +45,7 @@ public class TestRegistrationFlowWithJUnit {
     @DisplayName("Successful Registration of user by using valid credentials")
     public void registerWithValidData() throws InterruptedException {
 
-        SignUpPage signUpPage=new SignUpPage(driver);
+        SignUpPopUp signUpPage=new SignUpPopUp(driver);
     signUpPage.chooseGenderRadiobutton();
     signUpPage.completeFinalSignUpForm(DataGeneratorManager.getRandomPass(10,20), "Lanaaa", "Linaaa", "Lana@Co", "123457", "62086308208",
             "London", "NY", "Norton str3");
@@ -103,6 +102,8 @@ public void executeScriptAfterEachTest(){
 @AfterAll
     public static void executeAfterAllTests(){
     System.out.println("The test suite has been executed!");
-}
+}*//*
+
 
 }
+*/

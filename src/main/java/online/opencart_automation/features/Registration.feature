@@ -1,10 +1,24 @@
 Feature: Registration Flow
 
-  Scenario: Access the Account Page after successful registration
+  Scenario: Perform successful signup
     Given the HomePage is accessed
-    And user navigates to SignupLogin page
+    And user navigates to Signup popup
     And Signup form populated with valid data
-    And Additional signup form populated on Signup Page
-    When "Create Account" button is clicked
-    Then Account Created keyword is visible to user
+    When "Sign Up" button is clicked
+    Then "successful" keyword is visible to user
 
+  @duplicateUser
+  Scenario: User already exists validation
+    Given the HomePage is accessed
+    And user has already registration
+    And user navigates to Signup popup
+    When user enters same credentials
+    And "Sign Up" button is clicked
+    Then "This user already exist." is visible to user
+
+
+  Scenario: User is not registered without mandatory field values populated
+    Given the HomePage is accessed
+    And user navigates to Signup popup
+    When "Sign Up" button is clicked
+    Then "Please fill out Username and Password." is visible to user
