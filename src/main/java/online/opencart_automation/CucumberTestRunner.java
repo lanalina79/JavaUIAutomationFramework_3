@@ -9,7 +9,7 @@ import io.cucumber.junit.CucumberOptions;
 @CucumberOptions(
         features = "src/main/java/online/opencart_automation/features",
         glue ="online.opencart_automation",//pentru linkuirea cu pasii definite
-        tags =""    ,
+        tags ="",
         plugin = {"pretty","html:target/cucumber-reports"}//pentru generarea rapoartelor
 )
 public class CucumberTestRunner {

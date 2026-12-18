@@ -22,4 +22,10 @@ public class HomePageSteps {
         homePage.navigateToSignUpPopup();
 
     }
+
+    @And("user navigates to Log In popup")
+    public void userNavigatesToLogInPopup() {
+        homePage.navigateToLogInPopup();
+
+    }
 }
