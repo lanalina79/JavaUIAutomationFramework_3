@@ -3,9 +3,13 @@ package online.opencart_automation.stepdefinitions;
 import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
 import online.opencart_automation.managers.DriverManager;
 import online.opencart_automation.pageobjects.HomePage;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.util.List;
 
 public class HomePageSteps {
 
@@ -17,15 +21,16 @@ public class HomePageSteps {
 
     }
 
-    @And("user navigates to Signup popup")
-    public void userNavigatesToSignupPopup() {
-        homePage.navigateToSignUpPopup();
-
+    @When("{string} from HomePage is clicked")
+    public void product_nameFromHomePageIsClicked(String productName) {
+            homePage.clickProduct(productName);
     }
 
-    @And("user navigates to Log In popup")
+
+
+    /*@And("user navigates to Log In popup")
     public void userNavigatesToLogInPopup() {
         homePage.navigateToLogInPopup();
 
-    }
+    }*///no need cause reflection
 }

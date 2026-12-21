@@ -3,6 +3,7 @@ package online.opencart_automation.managers;
 import com.github.javafaker.Faker;
 
 public class DataGeneratorManager {
+    public static String usernameForLogin;
     private static Faker faker = new Faker();
 
     public static String getRandomEmail (){

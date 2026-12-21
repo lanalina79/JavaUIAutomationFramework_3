@@ -45,13 +45,13 @@ public class SignUpPopUp extends Page {
         }
 
         public void clickOnSignUpButton() {
-            clickButton("Sign up");
+            clickButton(signupButton);
             System.out.println("Sign Up button was clicked");
         }
 
         public void firstRegistration(String username, String password) {
             fillInSignUpFields(username, password);
-            clickButton("Sign up");
+            clickButton(signupButton);
             System.out.println("Registration button was clicked");
         }
 
