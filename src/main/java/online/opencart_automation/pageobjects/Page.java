@@ -18,26 +18,26 @@ public abstract class Page {
 
 
     @FindBy(id="signin2")
-    protected WebElement signUpButton;
+    private WebElement signUpButton1;
 
     @FindBy(id ="login2")
-    protected WebElement logInButton;
+    private WebElement logInButton1;
 
     @FindBy(css = "a[href='/logout']")
-    protected WebElement logoutButton;
+    private WebElement logoutButton;
 
 
 
-    public void navigateToSignUpPopup () {
-        signUpButton.click();
+ /*   public void navigateToSignUpPopup () {
+        signUpButton1.click();
         System.out.println("Sign Up button was clicked, popup is displayed");
 
-    }
+    }*///not need cause reflexion is used
 
-    public void navigateToLogInPopup() {
-        logInButton.click();
+    /*public void navigateToLogInPopup() {
+        logInButton1.click();
         System.out.println("Log In button was clicked, popup is displayed");
-    }
+    }*///not need cause reflexion is used
 
     public boolean isLogoutButtonDisplayed(){
 
@@ -48,13 +48,17 @@ public abstract class Page {
     }
 
 
-    public void logoutAction(){
+   /* public void logoutAction(){
         logoutButton.click();
         System.out.println("Logout button was clicked, user is logged out");
+    }*///no need cause reflection is used
+
+    public void clickButton(WebElement button){
+        button.click();
     }
 
-    public void clickButton(String buttonName){
-        driver.findElement(By.xpath("//button[text()='" + buttonName + "']")).click();
+    public void openLoginPopup(){
+        logInButton1.click();
     }
 
 

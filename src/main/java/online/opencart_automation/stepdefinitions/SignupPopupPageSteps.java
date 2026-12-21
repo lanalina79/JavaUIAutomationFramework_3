@@ -3,11 +3,13 @@ package online.opencart_automation.stepdefinitions;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import online.opencart_automation.managers.ConfigReaderManager;
 import online.opencart_automation.managers.DataGeneratorManager;
 import online.opencart_automation.managers.DriverManager;
 import online.opencart_automation.pageobjects.HomePage;
 import online.opencart_automation.pageobjects.SignUpPopUp;
 import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.NoAlertPresentException;
 import org.openqa.selenium.WebDriver;
@@ -32,7 +34,7 @@ public class SignupPopupPageSteps {
     @And("Signup form populated with valid data")
     public void signup_form_populated_with_valid_data() {
         usernameValue = DataGeneratorManager.getRandomUsername();
-        passwordValue = DataGeneratorManager.getRandomPass(10, 20);
+        passwordValue = DataGeneratorManager.getRandomPass(Integer.parseInt(ConfigReaderManager.getProperty("passwordMin")),Integer.parseInt(ConfigReaderManager.getProperty("passwordMax"))); //parse the output of a String method getProperty to Integer
 
         signUpPopUp.fillInSignUpFields(usernameValue, passwordValue);
         System.out.println("username is " + usernameValue);
@@ -45,13 +47,14 @@ public class SignupPopupPageSteps {
         signUpPopUp.clickOnSignUpButton();
     }
 
-    @Then("\"successful\" keyword is visible to user")
-    public void successfulKeywordIsVisibleToUser() {
+    @Then("{string} keyword is visible to user")
+    public void successfulKeywordIsVisibleToUser(String keyword) {
 
         Alert alert = wait.until(ExpectedConditions.alertIsPresent());
-        Assert.assertTrue("The alert does not contain the word 'successful'", alert.getText().contains("successful"));
+        boolean isKeywordDisplayed = alert.getText().contains(keyword);
+        Assertions.assertTrue(isKeywordDisplayed,"Keyword is not displayed" );
         alert.accept();
-        System.out.println("The alert contains the word 'successful'");
+        System.out.println("The action is successful");
     }
 
     @And("user has already registration")
@@ -81,7 +84,6 @@ public class SignupPopupPageSteps {
 
     @When("user enters same credentials")
     public void userEntersSameCredentials() {
-        homePage.navigateToSignUpPopup();
         signUpPopUp.clearSignUpFields();
         signUpPopUp.fillInSignUpFields(usernameValue, passwordValue);
     }
@@ -118,32 +120,4 @@ public class SignupPopupPageSteps {
     }
 }
 
-
-//@And("Additional signup form populated on Signup Page")
-//public void additionalSignupFormPopulatedOnSignupPage() {
-// String password = DataGeneratorManager.getRandomPass(10,20);
-        /*String firstName="Lanaaa";
-        String lastName="Linaaa";
-        String companyName="Lana@Co";
-        String zipcode="123457";
-        String mobileNumber="62086308208";
-        String city="London";
-        String address="Norton str3";
-        String state="NY";
-        String birtDate="10";
-        String birthMonth="January";
-        String birthYear="1990";
-        String country="India";
-
-        signUpPage.chooseGenderRadiobutton();
-        signUpPage.completeFinalSignUpForm(password,firstName,lastName,companyName,zipcode,mobileNumber,city,address,state);
-        signUpPage.chooseBirthdayDate(birtDate,birthMonth,birthYear);
-        signUpPage.chooseCountryFromDropdown(country);
-
-    }
-
-    @When("{string} button is clicked")
-    public void buttonIsClicked(String arg0) {
-        signUpPage.clickSignUpButton();
-    }*/
 

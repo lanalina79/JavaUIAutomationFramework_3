@@ -34,7 +34,7 @@ public class LoginPopupPage extends Page{
     }
 
     public void  clickOnLogInButton(){
-        clickButton("Log in");
+        clickButton(logInButton);
         System.out.println("Log In button was clicked");
     }
 
